@@ -783,6 +783,7 @@ absolute paths."
     (cl-letf (((symbol-function #'fill-region) #'ignore))
       (let ((org-ascii-charset charset)
 	    (org-ascii-inner-margin 0)
+	    (org-export-show-temporary-export-buffer nil)
 	    (files '()))
 	(with-current-buffer (org-ascii-export-as-ascii)
 	  (while (re-search-forward "<file:\\\([a-z0-9AZ_\./-]+\\\)>" nil t)
