@@ -772,9 +772,8 @@ absolute paths."
 	    (org-msg-export-in-progress t))
 	(let ((buf (generate-new-buffer-name " *OrgMsg HTML Export*")))
 	  (with-current-buffer (org-export-to-buffer 'org-msg-html buf)
-	    (let ((xml (org-msg-html-buffer-to-xml base)))
-	      (kill-buffer)
-	      xml)))))))
+	    (prog1 (org-msg-html-buffer-to-xml base)
+	      (kill-buffer))))))))
 
 (defun org-msg-export-as-text (charset str)
   "Transform the Org STR into a plain text."
@@ -786,10 +785,9 @@ absolute paths."
 	    (files '()))
 	(with-current-buffer (org-ascii-export-as-ascii)
 	  (while (re-search-forward "<file:\\\([a-z0-9AZ_\./-]+\\\)>" nil t)
-	    (setf files (push (match-string-no-properties 1) files)))
-	  (let ((content (cl-values (buffer-string) files)))
-	    (kill-buffer)
-	    content))))))
+	    (push (match-string-no-properties 1) files))
+	  (prog1 (cl-values (buffer-string) files)
+	    (kill-buffer)))))))
 
 (defun org-msg-export-as-html (str)
   "Transform the Org STR into html."
