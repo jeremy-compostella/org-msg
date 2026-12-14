@@ -537,10 +537,9 @@ Alternatively, `org-msg-enforce-css' could be set to `FNAME'
 to customize the your email's style based on the exported css file.
 Note: the file is parsed and styles are inlined for every html element.
 The file is NOT used like <link rel=... >."
-  (interactive "Fcss ouptut file:")
-  (with-temp-buffer
-    (insert (org-msg-css-to-string))
-    (write-file fname))
+  (interactive "FCSS output file: ")
+  (let ((coding-system-for-write 'utf-8))
+    (write-region (org-msg-css-to-string) nil fname))
   (find-file fname))
 
 (defsubst org-msg-in-quote-block ()
